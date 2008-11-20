@@ -30,6 +30,15 @@
 extern "C" {
 #endif
 
+#if defined(_KERNEL)
+#if defined(HAVE_SPL)
+
+/* Linux kernel headers (SPL) */
+#include <sys/zfs_context_spl.h>
+
+#else
+
+/* Solaris kernel headers */
 #include <sys/note.h>
 #include <sys/types.h>
 #include <sys/t_lock.h>
@@ -63,6 +72,14 @@ extern "C" {
 #include <sys/fm/util.h>
 
 #define	CPU_SEQID	(CPU->cpu_seqid)
+
+#endif /* HAVE_SPL */
+#else
+
+/* Userspace headers */
+#include <sys/zfs_context_user.h>
+
+#endif /* _KERNEL */
 
 #ifdef	__cplusplus
 }
