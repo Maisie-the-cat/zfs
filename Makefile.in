@@ -39,38 +39,7 @@ target_triplet = @target@
 subdir = .
 DIST_COMMON = README $(am__configure_deps) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in $(srcdir)/zfs_config.h.in \
-	$(top_srcdir)/configure $(top_srcdir)/zfs/Makefile.in \
-	$(top_srcdir)/zfs/lib/Makefile.in \
-	$(top_srcdir)/zfs/lib/libavl/Makefile.in \
-	$(top_srcdir)/zfs/lib/libavl/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libavl/include/sys/Makefile.in \
-	$(top_srcdir)/zfs/lib/libnvpair/Makefile.in \
-	$(top_srcdir)/zfs/lib/libnvpair/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libnvpair/include/sys/Makefile.in \
-	$(top_srcdir)/zfs/lib/libspl/Makefile.in \
-	$(top_srcdir)/zfs/lib/libspl/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libspl/include/sys/Makefile.in \
-	$(top_srcdir)/zfs/lib/libuutil/Makefile.in \
-	$(top_srcdir)/zfs/lib/libuutil/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/include/sys/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/include/sys/fm/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/include/sys/fm/fs/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzcommon/include/sys/fs/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzfs/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzfs/include/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzpios/Makefile.in \
-	$(top_srcdir)/zfs/lib/libzpool/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zdb/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zdump/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zfs/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zinject/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zpios/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/zpool/Makefile.in \
-	$(top_srcdir)/zfs/zcmd/ztest/Makefile.in AUTHORS COPYING \
-	ChangeLog
+	$(top_srcdir)/configure AUTHORS COPYING ChangeLog
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/kernel.m4 \
 	$(top_srcdir)/config/lustre.m4 $(top_srcdir)/config/user.m4 \
@@ -82,6 +51,7 @@ am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
  configure.lineno configure.status.lineno
 mkinstalldirs = $(install_sh) -d
 CONFIG_HEADER = zfs_config.h
+CONFIG_CLEAN_FILES =
 SOURCES =
 DIST_SOURCES =
 RECURSIVE_TARGETS = all-recursive check-recursive dvi-recursive \
@@ -232,10 +202,9 @@ target_cpu = @target_cpu@
 target_os = @target_os@
 target_vendor = @target_vendor@
 AUTOMAKE_OPTIONS = foreign dist-zip
-SUBDIRS = doc scripts $(BUILDDIR)
-CONFIG_CLEAN_FILES = aclocal.m4 config.guess config.sub depcomp \
-	missing mkinstalldirs
-EXTRA_DIST = autogen.sh
+EXTRA_DIST = autogen.sh AUTHORS COPYING COPYRIGHT ChangeLog DISCLAIMER \
+	GIT META OPENSOLARIS.LICENSE README ZFS.RELEASE
+SUBDIRS = config doc scripts lib cmd module
 all: zfs_config.h
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
@@ -290,68 +259,6 @@ $(srcdir)/zfs_config.h.in: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 
 distclean-hdr:
 	-rm -f zfs_config.h stamp-h1
-zfs/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libnvpair/include/sys/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libnvpair/include/sys/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libnvpair/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libnvpair/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libnvpair/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libnvpair/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libavl/include/sys/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libavl/include/sys/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libavl/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libavl/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libavl/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libavl/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libuutil/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libuutil/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libuutil/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libuutil/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzfs/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzfs/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzfs/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzfs/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/include/sys/fm/fs/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/include/sys/fm/fs/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/include/sys/fm/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/include/sys/fm/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/include/sys/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/include/sys/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/include/sys/fs/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/include/sys/fs/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzcommon/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzcommon/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzpool/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzpool/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libspl/include/sys/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libspl/include/sys/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libspl/include/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libspl/include/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libspl/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libspl/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/lib/libzpios/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/lib/libzpios/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/ztest/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/ztest/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zfs/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zfs/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zdb/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zdb/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zinject/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zinject/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zdump/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zdump/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zpool/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zpool/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
-zfs/zcmd/zpios/Makefile: $(top_builddir)/config.status $(top_srcdir)/zfs/zcmd/zpios/Makefile.in
-	cd $(top_builddir) && $(SHELL) ./config.status $@
 
 mostlyclean-libtool:
 	-rm -f *.lo
@@ -498,7 +405,7 @@ distclean-tags:
 distdir: $(DISTFILES)
 	$(am__remove_distdir)
 	mkdir $(distdir)
-	$(mkdir_p) $(distdir)/config $(distdir)/zfs $(distdir)/zfs/lib $(distdir)/zfs/lib/libavl $(distdir)/zfs/lib/libavl/include $(distdir)/zfs/lib/libavl/include/sys $(distdir)/zfs/lib/libnvpair $(distdir)/zfs/lib/libnvpair/include $(distdir)/zfs/lib/libnvpair/include/sys $(distdir)/zfs/lib/libspl $(distdir)/zfs/lib/libspl/include $(distdir)/zfs/lib/libspl/include/sys $(distdir)/zfs/lib/libuutil $(distdir)/zfs/lib/libuutil/include $(distdir)/zfs/lib/libzcommon $(distdir)/zfs/lib/libzcommon/include $(distdir)/zfs/lib/libzcommon/include/sys $(distdir)/zfs/lib/libzcommon/include/sys/fm $(distdir)/zfs/lib/libzcommon/include/sys/fm/fs $(distdir)/zfs/lib/libzcommon/include/sys/fs $(distdir)/zfs/lib/libzfs $(distdir)/zfs/lib/libzfs/include $(distdir)/zfs/lib/libzpios $(distdir)/zfs/lib/libzpool $(distdir)/zfs/zcmd $(distdir)/zfs/zcmd/zdb $(distdir)/zfs/zcmd/zdump $(distdir)/zfs/zcmd/zfs $(distdir)/zfs/zcmd/zinject $(distdir)/zfs/zcmd/zpios $(distdir)/zfs/zcmd/zpool $(distdir)/zfs/zcmd/ztest
+	$(mkdir_p) $(distdir)/config
 	@srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`; \
 	topsrcdirstrip=`echo "$(top_srcdir)" | sed 's|.|.|g'`; \
 	list='$(DISTFILES)'; for file in $$list; do \
@@ -659,6 +566,8 @@ install-strip:
 	    echo "INSTALL_PROGRAM_ENV=STRIPPROG='$(STRIP)'"` install
 mostlyclean-generic:
 
+clean-generic:
+
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
 
@@ -669,6 +578,9 @@ clean: clean-recursive
 
 clean-am: clean-generic clean-libtool mostlyclean-am
 
+distclean: distclean-recursive
+	-rm -f $(am__CONFIG_DISTCLEAN_FILES)
+	-rm -f Makefile
 distclean-am: clean-am distclean-generic distclean-hdr \
 	distclean-libtool distclean-tags
 
@@ -730,24 +642,9 @@ uninstall-info: uninstall-info-recursive
 	tags tags-recursive uninstall uninstall-am uninstall-info-am
 
 
-.PHONY: quilt
-quilt:   .quilt-$(BUILDDIR)
-autogen: .autogen-$(BUILDDIR)
-config:  .config-$(BUILDDIR)
-.quilt-$(BUILDDIR):
-	./scripts/quilt.sh -p $(NAME) -b $(BUILDDIR) -s $(SERIESFILE) -d $(PATCHDIR)
-	echo $(BUILDDIR) >$@
-
-unquilt:
-	rm -rf $(BUILDDIR)
-	rm -f .quilt-$(BUILDDIR)
-
-clean-generic:
-
-distclean: unquilt
-
-rpms: dist Makefile
-	rpmbuild -ta $(distdir).tar.gz
+.PHONY: rpm
+rpms: dist-bzip2
+	rpmbuild -ta $(distdir).tar.bz2
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
 .NOEXPORT:
