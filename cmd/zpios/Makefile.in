@@ -215,9 +215,9 @@ AM_FLAGS = -ggdb -O2 -std=c99 -Wall -Wstrict-prototypes -Wshadow \
 	-D_LARGEFILE64_SOURCE -D_REENTRANT \
 	-DTEXT_DOMAIN=\\\"zfs-linux-user\\\"
 zpios_SOURCES = \
-	zpios.h \
-	zpios_main.c \
-	zpios_util.c
+	$(top_srcdir)/cmd/zpios/zpios.h \
+	$(top_srcdir)/cmd/zpios/zpios_main.c \
+	$(top_srcdir)/cmd/zpios/zpios_util.c
 
 all: all-am
 
@@ -313,6 +313,34 @@ distclean-compile:
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	source='$<' object='$@' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(LTCOMPILE) -c -o $@ $<
+
+zpios_main.o: $(top_srcdir)/cmd/zpios/zpios_main.c
+@am__fastdepCC_TRUE@	if $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT zpios_main.o -MD -MP -MF "$(DEPDIR)/zpios_main.Tpo" -c -o zpios_main.o `test -f '$(top_srcdir)/cmd/zpios/zpios_main.c' || echo '$(srcdir)/'`$(top_srcdir)/cmd/zpios/zpios_main.c; \
+@am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/zpios_main.Tpo" "$(DEPDIR)/zpios_main.Po"; else rm -f "$(DEPDIR)/zpios_main.Tpo"; exit 1; fi
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='$(top_srcdir)/cmd/zpios/zpios_main.c' object='zpios_main.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o zpios_main.o `test -f '$(top_srcdir)/cmd/zpios/zpios_main.c' || echo '$(srcdir)/'`$(top_srcdir)/cmd/zpios/zpios_main.c
+
+zpios_main.obj: $(top_srcdir)/cmd/zpios/zpios_main.c
+@am__fastdepCC_TRUE@	if $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT zpios_main.obj -MD -MP -MF "$(DEPDIR)/zpios_main.Tpo" -c -o zpios_main.obj `if test -f '$(top_srcdir)/cmd/zpios/zpios_main.c'; then $(CYGPATH_W) '$(top_srcdir)/cmd/zpios/zpios_main.c'; else $(CYGPATH_W) '$(srcdir)/$(top_srcdir)/cmd/zpios/zpios_main.c'; fi`; \
+@am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/zpios_main.Tpo" "$(DEPDIR)/zpios_main.Po"; else rm -f "$(DEPDIR)/zpios_main.Tpo"; exit 1; fi
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='$(top_srcdir)/cmd/zpios/zpios_main.c' object='zpios_main.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o zpios_main.obj `if test -f '$(top_srcdir)/cmd/zpios/zpios_main.c'; then $(CYGPATH_W) '$(top_srcdir)/cmd/zpios/zpios_main.c'; else $(CYGPATH_W) '$(srcdir)/$(top_srcdir)/cmd/zpios/zpios_main.c'; fi`
+
+zpios_util.o: $(top_srcdir)/cmd/zpios/zpios_util.c
+@am__fastdepCC_TRUE@	if $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT zpios_util.o -MD -MP -MF "$(DEPDIR)/zpios_util.Tpo" -c -o zpios_util.o `test -f '$(top_srcdir)/cmd/zpios/zpios_util.c' || echo '$(srcdir)/'`$(top_srcdir)/cmd/zpios/zpios_util.c; \
+@am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/zpios_util.Tpo" "$(DEPDIR)/zpios_util.Po"; else rm -f "$(DEPDIR)/zpios_util.Tpo"; exit 1; fi
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='$(top_srcdir)/cmd/zpios/zpios_util.c' object='zpios_util.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o zpios_util.o `test -f '$(top_srcdir)/cmd/zpios/zpios_util.c' || echo '$(srcdir)/'`$(top_srcdir)/cmd/zpios/zpios_util.c
+
+zpios_util.obj: $(top_srcdir)/cmd/zpios/zpios_util.c
+@am__fastdepCC_TRUE@	if $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT zpios_util.obj -MD -MP -MF "$(DEPDIR)/zpios_util.Tpo" -c -o zpios_util.obj `if test -f '$(top_srcdir)/cmd/zpios/zpios_util.c'; then $(CYGPATH_W) '$(top_srcdir)/cmd/zpios/zpios_util.c'; else $(CYGPATH_W) '$(srcdir)/$(top_srcdir)/cmd/zpios/zpios_util.c'; fi`; \
+@am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/zpios_util.Tpo" "$(DEPDIR)/zpios_util.Po"; else rm -f "$(DEPDIR)/zpios_util.Tpo"; exit 1; fi
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	source='$(top_srcdir)/cmd/zpios/zpios_util.c' object='zpios_util.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o zpios_util.obj `if test -f '$(top_srcdir)/cmd/zpios/zpios_util.c'; then $(CYGPATH_W) '$(top_srcdir)/cmd/zpios/zpios_util.c'; else $(CYGPATH_W) '$(srcdir)/$(top_srcdir)/cmd/zpios/zpios_util.c'; fi`
 
 mostlyclean-libtool:
 	-rm -f *.lo
