@@ -178,10 +178,8 @@ target_alias = @target_alias@
 target_cpu = @target_cpu@
 target_os = @target_os@
 target_vendor = @target_vendor@
-EXTRA_DIST = check.sh create-zpool.sh load-zfs.sh unload-zfs.sh \
-	profile-kpios-disk.sh profile-kpios-pids.sh \
-	profile-kpios-post.sh profile-kpios-pre.sh profile-kpios.sh \
-	survey.sh update-zfs.sh zpios-jbod.sh zpios.sh
+EXTRA_DIST = update-zfs.sh check.sh load-zfs.sh unload-zfs.sh \
+	create-zpool.sh
 all: all-am
 
 .SUFFIXES:
