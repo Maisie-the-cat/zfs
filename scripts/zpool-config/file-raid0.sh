@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# 4 Device File Raid-0 Configuration
+# 4 File Raid-0 Configuration
 #
 
 FILES="/tmp/zpool-vdev0  \
@@ -12,7 +12,7 @@ zpool_create() {
 	for FILE in ${FILES}; do
 		msg "Creating ${FILE}"
 		rm -f ${FILE} || exit 1
-		dd if=/dev/zero of=${FILE} bs=1024k count=256 status=noxfer &>/dev/null ||
+		dd if=/dev/zero of=${FILE} bs=1024k count=256 &>/dev/null ||
 			die "Error $? creating ${FILE}"
 	done
 
