@@ -177,8 +177,8 @@ target_alias = @target_alias@
 target_cpu = @target_cpu@
 target_os = @target_os@
 target_vendor = @target_vendor@
-SUBDIRS = sys
-EXTRA_DIST = splat-ctl.h
+SUBDIRS = asm linux rpc sys util fs sharefs vm
+EXTRA_DIST = *.h
 all: all-recursive
 
 .SUFFIXES:
