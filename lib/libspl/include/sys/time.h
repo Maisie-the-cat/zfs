@@ -30,6 +30,18 @@
 #include_next <sys/time.h>
 #include <sys/types.h>
 
+#ifndef SEC
+#define SEC		1
+#endif
+
+#ifndef MILLISEC
+#define MILLISEC	1000
+#endif
+
+#ifndef MICROSEC
+#define MICROSEC	1000000
+#endif
+
 #ifndef NANOSEC
 #define NANOSEC		1000000000
 #endif
@@ -41,4 +53,4 @@
 extern hrtime_t gethrtime(void);
 extern void gethrestime(timestruc_t *);
 
-#endif
+#endif /* _LIBSPL_SYS_TIME_H */
