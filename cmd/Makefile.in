@@ -292,7 +292,8 @@ target_vendor = @target_vendor@
 top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
-SUBDIRS = zfs zpool zpool_id zpool_layout zdb zinject ztest zpios zvol_id
+SUBDIRS = zfs zpool zdb zinject ztest zpios mount_zfs zpool_layout \
+	zvol_id zpool_id
 all: all-recursive
 
 .SUFFIXES:
