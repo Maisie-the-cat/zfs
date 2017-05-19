@@ -28,14 +28,13 @@
 #
 
 . $STF_SUITE/include/libtest.shlib
+. $STF_SUITE/tests/functional/xattr/xattr_common.kshlib
 
-ZFS_USER=$(cat /tmp/zfs-xattr-test-user.txt)
-rm /tmp/zfs-xattr-test-user.txt
+del_user $ZFS_USER
+del_group $ZFS_GROUP
 
 USES_NIS=$(cat /tmp/zfs-xattr-test-nis.txt)
 rm /tmp/zfs-xattr-test-nis.txt
-
-del_user $ZFS_USER
 
 if [ "${USES_NIS}" == "true" ]
 then
