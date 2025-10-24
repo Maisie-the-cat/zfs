@@ -28,14 +28,26 @@
  */
 
 #include <libspl.h>
+#include <assert.h>
 #include <unistd.h>
+#include <sys/misc.h>
+#include <sys/utsname.h>
 
 uint64_t physmem;
+struct utsname hw_utsname;
+
+utsname_t *
+utsname(void)
+{
+	return (&hw_utsname);
+}
 
 void
 libspl_init(void)
 {
 	physmem = sysconf(_SC_PHYS_PAGES);
+
+	VERIFY0(uname(&hw_utsname));
 }
 
 void
