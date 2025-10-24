@@ -32,6 +32,7 @@
 #include <unistd.h>
 #include <sys/misc.h>
 #include <sys/utsname.h>
+#include "libspl_impl.h"
 
 uint64_t physmem;
 struct utsname hw_utsname;
@@ -48,9 +49,12 @@ libspl_init(void)
 	physmem = sysconf(_SC_PHYS_PAGES);
 
 	VERIFY0(uname(&hw_utsname));
+
+	random_init();
 }
 
 void
 libspl_fini(void)
 {
+	random_fini();
 }
